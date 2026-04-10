@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSphere- shopping cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:Poppins;
+    background:#f5f5f5;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    background:white;
+}
+
+nav ul{
+    list-style:none;
+}
+
+nav ul li{
+    display:inline-block;
+    margin:0 15px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+}
+
+.cart-container{
+    position:relative;
+    cursor:pointer;
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:red;
+    color:white;
+    border-radius:50%;
+    padding:3px 7px;
+    font-size:12px;
+}
+
+/* CART */
+.cart-wrapper{
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ddd;
+    padding:15px 0;
+}
+
+.cart-item img{
+    width:80px;
+}
+
+.qty-btn{
+    padding:5px 10px;
+    margin:0 5px;
+    cursor:pointer;
+}
+
+.total{
+    text-align:right;
+    margin-top:20px;
+}
+
+button{
+    background:#ff523b;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+/* Payment Modal Styles */
+.payment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.payment-modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.payment-modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: #ff523b;
+    transform: rotate(90deg);
+}
+
+.payment-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.payment-header i {
+    font-size: 50px;
+    color: #ff523b;
+}
+
+.payment-header h2 {
+    margin-top: 10px;
+    color: #333;
+}
+
+.payment-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee;
+}
+
+.payment-tab {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    transition: 0.3s;
+}
+
+.payment-tab.active {
+    color: #ff523b;
+    border-bottom: 2px solid #ff523b;
+}
+
+.payment-form {
+    display: none;
+}
+
+.payment-form.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.payment-summary {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.payment-summary h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.payment-summary .total-amount {
+    font-size: 28px;
+    color: #ff523b;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #ff523b;
+}
+
+.form-group i {
+    position: absolute;
+    right: 15px;
+    top: 40px;
+    color: #999;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.process-payment-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ff523b, #ff7e5f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.process-payment-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,82,59,0.3);
+}
+
+.paypal-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0070ba;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.payment-secure {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #666;
+}
+
+.payment-secure i {
+    color: #4caf50;
+}
+
+/* Toast Notification */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #4caf50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    z-index: 2001;
+    animation: slideInRight 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>TechSphere</h2>
+
+    <nav>
+        <ul>
+            <li><a href="index1.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+        </ul>
+    </nav>
+
+    <div class="cart-container">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+</div>
+
+<!-- CART -->
+<div class="cart-wrapper" id="cartContainer"></div>
+<!-- Replace the cart-section div in cart.html with this -->
+<div class="cart-section">
+    <div class="container">
+        <div class="cart-layout" id="cartContainer"></div>
+    </div>
+</div>
+
+<!-- Add Payment Modal (popup) - Add this before footer -->
+<div id="paymentModal" class="payment-modal">
+    <div class="payment-modal-content">
+        <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+        <div class="payment-header">
+            <i class="fas fa-credit-card"></i>
+            <h2>Complete Your Payment</h2>
+        </div>
+        
+        <div class="payment-tabs">
+            <button class="payment-tab active" onclick="switchPaymentTab('card')">Credit/Debit Card</button>
+            <button class="payment-tab" onclick="switchPaymentTab('mobile')">Mobile Money</button>
+            <button class="payment-tab" onclick="switchPaymentTab('paypal')">PayPal</button>
+        </div>
+        
+        <!-- Card Payment Form -->
+        <div id="cardPayment" class="payment-form active">
+            <div class="payment-summary" id="paymentSummary"></div>
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="password" id="cvv" placeholder="123" maxlength="4">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" id="cardName" placeholder="John Doe">
+            </div>
+        </div>
+        
+        <!-- Mobile Money Payment -->
+        <div id="mobilePayment" class="payment-form">
+            <div class="payment-summary" id="mobileSummary"></div>
+            <div class="form-group">
+                <label>Select Provider</label>
+                <select id="mobileProvider">
+                    <option value="">Select Mobile Money Provider</option>
+                    <option value="mtn">MTN Mobile Money</option>
+                    <option value="airtel">Airtel Money</option>
+                    <option value="vodafone">Vodafone Cash</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="mobileNumber" placeholder="+256 700 123456">
+            </div>
+        </div>
+        
+        <!-- PayPal Payment -->
+        <div id="paypalPayment" class="payment-form">
+            <div class="payment-summary" id="paypalSummary"></div>
+            <div class="form-group">
+                <label>PayPal Email</label>
+                <input type="email" id="paypalEmail" placeholder="your@email.com">
+            </div>
+            <button class="paypal-btn" onclick="processPayPalPayment()">
+                <i class="fab fa-paypal"></i> Pay with PayPal
+            </button>
+        </div>
+        
+        <button class="process-payment-btn" onclick="processPayment()">Process Payment</button>
+        <p class="payment-secure"><i class="fas fa-lock"></i> Secure Payment - SSL Encrypted</p>
+    </div>
+</div>
+
+<script>
+// ===== ADVANCED CART & PAYMENT SYSTEM =====
+
+let currentCartTotal = 0;
+
+// Update checkout function in cart page
+function checkout() {
+    let cart = JSON.parse(localStorage.getItem('techsphereCart')) || [];
+    if(cart.length === 0) {
+        showToast('Your cart is empty!', 'error');
+        return;
+    }
+    
+    // Calculate total
+    let subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    let shipping = subtotal > 100 ? 0 : 10;
+    let tax = subtotal * 0.08;
+    currentCartTotal = subtotal + shipping + tax;
+    
+    // Show payment modal
+    openPaymentModal(currentCartTotal);
+}
+
+// Open Payment Modal
+function openPaymentModal(total) {
+    const modal = document.getElementById('paymentModal');
+    if(modal) {
+        modal.classList.add('active');
+        
+        // Update payment summaries
+        const summaries = document.querySelectorAll('.payment-summary');
+        summaries.forEach(summary => {
+            summary.innerHTML = `
+                <h3>Total Amount to Pay</h3>
+                <div class="total-amount">$${total.toFixed(2)}</div>
+            `;
+        });
+    }
+}
+
+function closePaymentModal() {
+    const modal = document.getElementById('paymentModal');
+    if(modal) modal.classList.remove('active');
+}
+
+// Switch payment tabs
+function switchPaymentTab(type) {
+    // Update tab buttons
+    document.querySelectorAll('.payment-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Update forms
+    document.getElementById('cardPayment').classList.remove('active');
+    document.getElementById('mobilePayment').classList.remove('active');
+    document.getElementById('paypalPayment').classList.remove('active');
+    
+    if(type === 'card') document.getElementById('cardPayment').classList.add('active');
+    if(type === 'mobile') document.getElementById('mobilePayment').classList.add('active');
+    if(type === 'paypal') document.getElementById('paypalPayment').classlist.add('active');
+}
+
+// Format card number
+function formatCardNumber(input) {
+    let value = input.value.replace(/\D/g, '');
+    value = value.replace(/(\d{4})/g, '$1 ').trim();
+    input.value = value;
+}
+
+// Format expiry date
+function formatExpiry(input) {
+    let value = input.value.replace(/\D/g, '');
+    if(value.length >= 2) {
+        value = value.slice(0,2) + '/' + value.slice(2,4);
+    }
+    input.value = value;
+}
+
+// Process Payment
+function processPayment() {
+    // Validate based on selected payment method
+    const activeTab = document.querySelector('.payment-tab.active');
+    const method = activeTab.textContent.trim();
+    
+    let isValid = false;
+    
+    if(method === 'Credit/Debit Card') {
+        const cardNum = document.getElementById('cardNumber').value;
+        const expiry = document.getElementById('expiryDate').value;
+        const cvv = document.getElementById('cvv').value;
+        const cardName = document.getElementById('cardName').value;
+        
+        if(cardNum && expiry && cvv && cardName && cardNum.length >= 16) {
+            isValid = true;
+        } else {
+            showToast('Please enter valid card details', 'error');
+        }
+    } 
+    else if(method === 'Mobile Money') {
+        const provider = document.getElementById('mobileProvider').value;
+        const phone = document.getElementById('mobileNumber').value;
+        
+        if(provider && phone && phone.length >= 10) {
+            isValid = true;
+        } else {
+            showToast('Please select provider and enter valid phone number', 'error');
+        }
+    }
+    else if(method === 'PayPal') {
+        const email = document.getElementById('paypalEmail').value;
+        if(email && email.includes('@')) {
+            isValid = true;
+        } else {
+            showToast('Please enter valid PayPal email', 'error');
+        }
+    }
+    
+    if(isValid) {
+        // Process payment
+        showToast('Processing payment...', 'info');
+        
+        setTimeout(() => {
+            // Clear cart
+            localStorage.removeItem('techsphereCart');
+            
+            // Generate order number
+            const orderNumber = 'ORD-' + Date.now();
+            
+            // Show success
+            showToast(`Payment successful! Order #${orderNumber} confirmed. Thank you for shopping with TechSphere!`, 'success');
+            
+            // Close modal
+            closePaymentModal();
+            
+            // Refresh cart display
+            if(typeof renderCart === 'function') renderCart();
+            updateCartCount();
+            
+            // Redirect to home after 3 seconds
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 3000);
+        }, 1500);
+    }
+}
+
+function processPayPalPayment() {
+    processPayment();
+}
+
+// Enhanced Toast Notification
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    
+    let icon = 'fa-check-circle';
+    if(type === 'error') icon = 'fa-exclamation-circle';
+    if(type === 'info') icon = 'fa-info-circle';
+    
+    toast.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+    if(type === 'error') toast.style.background = '#f44336';
+    if(type === 'info') toast.style.background = '#2196f3';
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}
+
+// Add event listeners for card formatting
+document.addEventListener('DOMContentLoaded', () => {
+    const cardNumber = document.getElementById('cardNumber');
+    const expiryDate = document.getElementById('expiryDate');
+    
+    if(cardNumber) {
+        cardNumber.addEventListener('input', () => formatCardNumber(cardNumber));
+    }
+    if(expiryDate) {
+        expiryDate.addEventListener('input', () => formatExpiry(expiryDate));
+    }
+});
+// ===== CART STORAGE =====
+function getCart() {
+    return JSON.parse(localStorage.getItem('techsphereCart')) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('techsphereCart', JSON.stringify(cart));
+    updateCartCount();
+}
+
+function addToCart(id, name, price, image) {
+    let cart = getCart();
+    let existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ id, name, price, image, quantity: 1 });
+    }
+
+    saveCart(cart);
+    showToast(`${name} added to cart!`, 'success');
+}
+
+function updateCartCount() {
+    let cart = getCart();
+    let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCounts = document.querySelectorAll('.cart-count');
+    cartCounts.forEach(el => { if(el) el.textContent = count; });
+}
+
+function removeFromCart(id) {
+    let cart = getCart();
+    cart = cart.filter(item => item.id !== id);
+    saveCart(cart);
+    if(typeof renderCart === 'function') renderCart();
+}
+
+function updateQuantity(id, change) {
+    let cart = getCart();
+    const item = cart.find(i => i.id === id);
+    if(item) {
+        item.quantity += change;
+        if(item.quantity <= 0) {
+            cart = cart.filter(i => i.id !== id);
+        }
+        saveCart(cart);
+        if(typeof renderCart === 'function') renderCart();
+    }
+}
+
+
+</script>
+
+</body>
+</html>

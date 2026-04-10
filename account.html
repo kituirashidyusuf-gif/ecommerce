@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechSphere - My Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            flex-wrap: wrap;
+            position: relative;
+            background: white;
+            margin: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,00.5s,)
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        nav {
+            flex: 1;
+            text-align: right;
+        }
+
+        nav ul {
+            display: inline-block;
+            list-style: none;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin-right: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff523b;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-container img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: #ff523b;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .menu-icon {
+            width: 28px;
+            cursor: pointer;
+            display: none;
+        }
+        .menu-btn-container {
+    display: none;
+}
+.dropdown-menu {
+    transform: translateX(120%);
+    right: 0;
+}
+
+.dropdown-menu.active {
+    transform: translateX(0);
+}
+.menu-overlay {
+    display: none;
+}
+.menu-overlay.active {
+    display: block;
+}
+       @media (max-width: 768px) {
+    .menu-btn-container {
+        display: block;
+    }
+}
+@media (max-width: 768px) {
+    nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        padding: 80px 20px;
+        transition: right 0.3s ease;
+        z-index: 999;
+    }
+
+    nav ul.active {
+        right: 0;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+}
+
+/* Ensure menu icon is properly positioned */
+.menu-icon {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+    transition: all 0.3s ease;
+    padding: 8px;
+    z-index: 1001;
+}
+
+.menu-icon:hover {
+    color: #ff523b;
+    transform: scale(1.05);
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+    
+    /* Hide desktop menu on mobile */
+    nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        padding: 80px 20px 30px;
+        transition: right 0.3s ease;
+        z-index: 999;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+    }
+    
+    nav ul.active {
+        right: 0;
+    }
+    
+    /* Overlay when menu is open */
+    .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 998;
+        display: none;
+    }
+    
+    .menu-overlay.active {
+        display: block;
+    }
+}
+
+        /* Account Container */
+        .account-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 40px 20px;
+        }
+
+        /* Form Container with Animation */
+        .form-container {
+            background: white;
+            width: 400px;
+            max-width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideInUp 0.6s ease;
+            position: relative;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form Header */
+        .form-header {
+            background: linear-gradient(135deg, #ff523b, #ff7e5f);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .form-header h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        /* Toggle Buttons */
+        .toggle-buttons {
+            display: flex;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            background: #f5f5f5;
+            border: none;
+            font-size: 16px;
+        }
+
+        .toggle-btn.active {
+            background: white;
+            color: #ff523b;
+        }
+
+        .toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #ff523b;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                width: 0;
+                left: 50%;
+            }
+            to {
+                width: 100%;
+                left: 0;
+            }
+        }
+
+        /* Forms */
+        .form-wrapper {
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .form {
+            transition: transform 0.5s ease, opacity 0.3s ease;
+        }
+
+        .form.hidden {
+            display: none;
+        }
+
+        /* Input Groups with Animation */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        .input-group:nth-child(1) { animation-delay: 0.1s; }
+        .input-group:nth-child(2) { animation-delay: 0.2s; }
+        .input-group:nth-child(3) { animation-delay: 0.3s; }
+        .input-group:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #ff523b;
+            box-shadow: 0 0 0 3px rgba(255, 82, 59, 0.1);
+            transform: translateX(5px);
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .input-group input:focus + i {
+            color: #ff523b;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            animation: fadeInUp 0.5s ease 0.5s backwards;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: #ff523b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff523b, #ff7e5f);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease 0.6s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 82, 59, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Social Login */
+        .social-login {
+            margin-top: 25px;
+            text-align: center;
+            animation: fadeInUp 0.5s ease 0.7s backwards;
+        }
+
+        .social-login p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .social-login p::before,
+        .social-login p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .social-login p::before {
+            left: 0;
+        }
+
+        .social-login p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: bounceIn 0.5s ease backwards;
+        }
+
+        .social-icon:nth-child(1) { animation-delay: 0.8s; }
+        .social-icon:nth-child(2) { animation-delay: 0.9s; }
+        .social-icon:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .social-icon:hover {
+            background: #ff523b;
+            color: white;
+            transform: translateY(-3px) rotate(360deg);
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            animation: shake 0.5s ease;
+            display: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* Dashboard (After Login) */
+        .dashboard {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 500px;
+            max-width: 90%;
+            animation: slideInUp 0.6s ease;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff523b, #ff7e5f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 82, 59, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 82, 59, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 82, 59, 0);
+            }
+        }
+
+        .avatar i {
+            font-size: 50px;
+            color: white;
+        }
+
+        .dashboard h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .dashboard p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 30px;
+            color: #ff523b;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h4 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        /* footer */
+        .footer {
+            background: #000;
+            color: #8a8a8a;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col.center {
+            text-align: center;
+        }
+
+        .footer-col img {
+            width: 140px;
+        }
+
+        .footer h3 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        .app-logo img {
+            width: 120px;
+            margin-right: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .menu-icon {
+                display: block;
+            }
+            
+            .navbar {
+                flex-wrap: wrap;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<div class="navbar">
+    <div class="logo">
+        <a href="#"><img src="image2/techsphere logo.png" alt="TechSphere"></a>
+    </div>
+    <nav>
+        <ul id="navMenu">
+                    <li><a href="index1.html" onclick="showPage('home')">Home</a></li>
+                    <li><a href="products.html" onclick="showPage('products')">Products</a></li>
+                    <li><a href="about.html" onclick="showPage('about')">About</a></li>
+                    <li><a href="contact.html" onclick="showPage('contact')">Contact</a></li>
+                    <li><a href="account.html" onclick="showPage('account')">Account</a></li>
+        </ul>
+    </nav>
+    <div class="nav-icons">
+                <div class="cart-container" onclick="window.location.href='cart.html'">
+    <img src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" alt="cart">
+    <span class="cart-count" id="cartCount">0</span>
+</div>
+                <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" class="menu-icon" onclick="menutoggle()" alt="menu">
+            </div>
+</div>
+<div class="menu-overlay" onclick="closeMenu()"></div>
+
+<div class="account-container" id="accountContainer">
+    <!-- Login/Register Form -->
+    <div class="form-container" id="formContainer">
+        <div class="form-header">
+            <h2>Welcome to TechSphere</h2>
+            <p>Sign in to continue shopping</p>
+        </div>
+        
+        <div class="toggle-buttons">
+            <button class="toggle-btn active" onclick="switchForm('login')">Login</button>
+            <button class="toggle-btn" onclick="switchForm('register')">Register</button>
+        </div>
+        
+        <div class="form-wrapper">
+            <!-- Alert Message -->
+            <div class="alert" id="alert"></div>
+            
+            <!-- Login Form -->
+            <div class="form" id="loginForm">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button class="submit-btn" onclick="login()">
+                    <span>Sign In</span>
+                </button>
+                <div class="social-login">
+                    <p>Or continue with</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-apple"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div class="form hidden" id="registerForm">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your full name">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="termsCheckbox"> I agree to the Terms & Conditions
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="register()">
+                    <span>Create Account</span>
+                </button>
+                <div class="social-login">
+                    <p>Or sign up with</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-apple"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- footer -->
+<div class="footer">
+    <div class="container">
+        <div class="footer-row">
+            <div class="footer-col"><h3>Download Our App</h3><p>Android & iOS</p><div class="app-logo"><img src="image2/playstore.png"><img src="image2/apple logo.png"></div></div>
+            <div class="footer-col center"><img src="image2/techsphere logo.png"><p>Making tech accessible for everyone.</p></div>
+            <div class="footer-col"><h3>Useful Links</h3><ul><li>Coupons</li><li>Return Policy</li><li>Join Affiliate</li></ul></div>
+            <div class="footer-col"><h3>Follow Us</h3><ul><li>Facebook</li><li>Instagram</li><li>Twitter</li></ul></div>
+        </div>
+        <hr><p class="copyright">© 2026 TechSphere</p>
+    </div>
+</div>
+
+<script>
+   function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const overlay = document.querySelector('.menu-overlay');
+
+    menu.classList.toggle('active');
+    overlay.classList.toggle('active');
+}
+
+function closeMenu() {
+    const menu = document.getElementById('navMenu');
+    const overlay = document.querySelector('.menu-overlay');
+
+    menu.classList.remove('active');
+    overlay.classList.remove('active');
+}
+// Set active link based on current page
+function setActiveLink() {
+    const currentPage = window.location.pathname.split('/').pop();
+    const links = document.querySelectorAll('nav ul li a');
+    
+    links.forEach(link => {
+        const href = link.getAttribute('href');
+        if(href === currentPage || (currentPage === '' && href === 'index.html')) {
+            link.classList.add('active');
+        }
+    });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    setActiveLink();
+    
+    // Update cart count if exists
+    const cart = JSON.parse(localStorage.getItem('techsphereCart')) || [];
+    const cartCount = document.querySelector('.cart-count');
+    if(cartCount) {
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        cartCount.textContent = totalItems;
+    }
+});
+    
+    // Switch between login and register forms
+    function switchForm(type) {
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginBtn = document.querySelector('.toggle-btn:first-child');
+        const registerBtn = document.querySelector('.toggle-btn:last-child');
+        
+        if(type === 'login') {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            loginBtn.classList.add('active');
+            registerBtn.classList.remove('active');
+        } else {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+            loginBtn.classList.remove('active');
+            registerBtn.classList.add('active');
+        }
+        
+        // Clear alert
+        document.getElementById('alert').className = 'alert';
+        document.getElementById('alert').style.display = 'none';
+    }
+    
+    // Show alert message
+    function showAlert(message, type) {
+        const alertDiv = document.getElementById('alert');
+        alertDiv.textContent = message;
+        alertDiv.className = `alert ${type}`;
+        alertDiv.style.display = 'block';
+        
+        setTimeout(() => {
+            alertDiv.style.display = 'none';
+        }, 3000);
+    }
+    
+    // Login function
+    function login() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        if(!email || !password) {
+            showAlert('Please fill in all fields', 'error');
+            return;
+        }
+        
+        if(!email.includes('@') || !email.includes('.')) {
+            showAlert('Please enter a valid email address', 'error');
+            return;
+        }
+        
+        // Check if user exists in localStorage
+        const users = JSON.parse(localStorage.getItem('techsphere_users')) || [];
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if(user) {
+            // Store logged in user
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            showAlert('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                showDashboard(user);
+            }, 1500);
+        } else {
+            showAlert('Invalid email or password', 'error');
+        }
+    }
+    
+    // Register function
+    function register() {
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+        const confirmPassword = document.getElementById('regConfirmPassword').value;
+        const terms = document.getElementById('termsCheckbox').checked;
+        
+        if(!name || !email || !password || !confirmPassword) {
+            showAlert('Please fill in all fields', 'error');
+            return;
+        }
+        
+        if(!email.includes('@') || !email.includes('.')) {
+            showAlert('Please enter a valid email address', 'error');
+            return;
+        }
+        
+        if(password.length < 6) {
+            showAlert('Password must be at least 6 characters', 'error');
+            return;
+        }
+        
+        if(password !== confirmPassword) {
+            showAlert('Passwords do not match', 'error');
+            return;
+        }
+        
+        if(!terms) {
+            showAlert('Please agree to the Terms & Conditions', 'error');
+            return;
+        }
+        
+        // Check if user already exists
+        const users = JSON.parse(localStorage.getItem('techsphere_users')) || [];
+        const existingUser = users.find(u => u.email === email);
+        
+        if(existingUser) {
+            showAlert('Email already registered. Please login.', 'error');
+            return;
+        }
+        
+        // Create new user
+        const newUser = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            password: password,
+            joinDate: new Date().toLocaleDateString(),
+            orders: 0,
+            wishlist: 0,
+            reviews: 0
+        };
+        
+        users.push(newUser);
+        localStorage.setItem('techsphere_users', JSON.stringify(users));
+        localStorage.setItem('currentUser', JSON.stringify(newUser));
+        
+        showAlert('Account created successfully!', 'success');
+        setTimeout(() => {
+            showDashboard(newUser);
+        }, 1500);
+    }
+    
+    // Show dashboard after login
+    function showDashboard(user) {
+        const container = document.getElementById('accountContainer');
+        
+        container.innerHTML = `
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <div class="avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Welcome back, ${user.name}!</h3>
+                    <p>Member since ${user.joinDate}</p>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h4>${user.orders || 0}</h4>
+                        <p>Total Orders</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-heart"></i>
+                        <h4>${user.wishlist || 0}</h4>
+                        <p>Wishlist Items</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <h4>${user.reviews || 0}</h4>
+                        <p>Reviews</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tag"></i>
+                        <h4>10%</h4>
+                        <p>Member Discount</p>
+                    </div>
+                </div>
+                
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        `;
+        
+        // Add animation to new elements
+        const dashboard = document.querySelector('.dashboard');
+        dashboard.style.animation = 'slideInUp 0.6s ease';
+    }
+    
+    // Logout function
+    function logout() {
+        localStorage.removeItem('currentUser');
+        location.reload();
+    }
+    
+    // Check if user is already logged in
+    window.onload = function() {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if(currentUser) {
+            showDashboard(currentUser);
+        }
+    }
+    
+    // Add enter key support
+    document.addEventListener('keypress', function(e) {
+        if(e.key === 'Enter') {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if(!loginForm.classList.contains('hidden')) {
+                login();
+            } else if(!registerForm.classList.contains('hidden')) {
+                register();
+            }
+        }
+    });
+    // Universal Cart Functions - Add to ALL pages
+    function updateCartCountDisplay() {
+        const cart = JSON.parse(localStorage.getItem('techsphereCart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        const cartBadges = document.querySelectorAll('.cart-count');
+        cartBadges.forEach(badge => { if(badge) badge.textContent = totalItems; });
+    }
+
+    // Add to cart function - Call this from any product button
+    function addToCartGlobal(productId, productName, productPrice, productImage) {
+        let cart = JSON.parse(localStorage.getItem('techsphereCart')) || [];
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if(existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({ id: productId, name: productName, price: productPrice, image: productImage, quantity: 1 });
+        }
+        
+        localStorage.setItem('techsphereCart', JSON.stringify(cart));
+        updateCartCountDisplay();
+        
+        // Show notification
+        const msg = document.createElement('div');
+        msg.innerHTML = `<i class="fas fa-check-circle"></i> ${productName} added to cart!`;
+        msg.style.cssText = 'position:fixed; bottom:20px; right:20px; background:#4caf50; color:white; padding:12px 20px; border-radius:8px; z-index:9999;';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 2000);
+    }
+
+    // Update cart count on page load
+    document.addEventListener('DOMContentLoaded', updateCartCountDisplay);
+    
+    // Also update when localStorage changes (for multi-tab support)
+    window.addEventListener('storage', function(e) {
+        if(e.key === 'techsphereCart') updateCartCountDisplay();
+    });
+    window.onload = function() {
+    displayFeaturedProducts();
+    updateCartCount();
+    renderCartPage(); // ADD THIS
+}
+
+
+</script>
+
+</body>
+</html>
